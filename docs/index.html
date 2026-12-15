@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Overview, setup, dan panduan penggunaan Votagers CLI Mockers.">
+  <title>Votagers CLI Mockers — Dokumentasi</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17231f;
+      --muted: #596a63;
+      --paper: #f5f7f3;
+      --surface: #fff;
+      --line: #dce5dc;
+      --green: #176b4a;
+      --green-dark: #104c36;
+      --mint: #e5f3e9;
+      --code: #17231f;
+      --code-ink: #e6f4ea;
+      --gold: #f4bf57;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.65;
+    }
+
+    a { color: var(--green); }
+    a:hover { color: var(--green-dark); }
+
+    .hero {
+      padding: 3.5rem max(1.25rem, calc((100% - 1120px) / 2)) 3rem;
+      color: #f3fbf5;
+      background:
+        radial-gradient(ellipse at 82% 10%, rgb(91 171 122 / 35%), transparent 34%),
+        linear-gradient(125deg, #123f30, #176b4a 68%, #21825c);
+    }
+
+    .hero-inner, main, footer {
+      width: min(1120px, calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 .65rem;
+      color: #b7e5c4;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(2.4rem, 6vw, 4.7rem);
+      letter-spacing: -.055em;
+      line-height: 1.05;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 1.2rem 0 0;
+      color: #d8eee0;
+      font-size: 1.1rem;
+    }
+
+    .hero-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .65rem;
+      margin-top: 1.7rem;
+    }
+
+    .hero-nav a {
+      padding: .48rem .8rem;
+      border: 1px solid rgb(255 255 255 / 28%);
+      border-radius: 999px;
+      color: #f3fbf5;
+      font-size: .9rem;
+      text-decoration: none;
+    }
+
+    .hero-nav a:hover { background: rgb(255 255 255 / 12%); }
+
+    main { padding-block: 2rem 4rem; }
+
+    section { padding-top: 2.2rem; scroll-margin-top: 1rem; }
+
+    h2 {
+      margin: 0 0 .4rem;
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      letter-spacing: -.035em;
+      line-height: 1.2;
+    }
+
+    h3 { margin: 0 0 .5rem; font-size: 1.12rem; }
+    p { margin: .55rem 0 1rem; }
+    .section-lead { max-width: 760px; margin: 0 0 1.3rem; color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+      gap: 1rem;
+    }
+
+    .card, .step, .notice {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+    }
+
+    .card { padding: 1.2rem; }
+    .card p:last-child { margin-bottom: 0; }
+    .tag {
+      display: inline-block;
+      margin-bottom: .65rem;
+      padding: .15rem .55rem;
+      border-radius: 999px;
+      color: var(--green-dark);
+      background: var(--mint);
+      font-size: .75rem;
+      font-weight: 750;
+    }
+
+    .notice {
+      padding: 1rem 1.15rem;
+      border-left: 4px solid var(--gold);
+      color: #4d421f;
+      background: #fff9e9;
+    }
+
+    .notice p { margin: 0; }
+
+    .setup-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+      gap: .75rem;
+      margin: 1.2rem 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .setup-list li {
+      padding: .9rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+
+    .setup-list strong { display: block; }
+    .muted { color: var(--muted); }
+
+    pre {
+      overflow-x: auto;
+      margin: .75rem 0 1rem;
+      padding: 1rem 1.15rem;
+      border-radius: 12px;
+      color: var(--code-ink);
+      background: var(--code);
+      font: .9rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    code {
+      padding: .12rem .32rem;
+      border-radius: 5px;
+      color: var(--green-dark);
+      background: var(--mint);
+      font: .9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    pre code { padding: 0; color: inherit; background: none; }
+
+    .steps { display: grid; gap: .8rem; counter-reset: step; }
+
+    .step {
+      position: relative;
+      padding: 1rem 1.15rem 1rem 3.7rem;
+      counter-increment: step;
+    }
+
+    .step::before {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      display: grid;
+      width: 1.9rem;
+      height: 1.9rem;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--green);
+      content: counter(step);
+      font-size: .85rem;
+      font-weight: 800;
+    }
+
+    .step p:last-child { margin-bottom: 0; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      text-align: left;
+    }
+
+    th, td { padding: .85rem 1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--green-dark); background: #edf5ee; font-size: .88rem; }
+    tr:last-child td { border-bottom: 0; }
+
+    .manual-grid { display: grid; gap: 1rem; }
+    .manual-card { padding: 1.25rem; }
+    .manual-card ul { margin-bottom: .3rem; padding-left: 1.2rem; }
+
+    footer {
+      padding-block: 1.5rem 2.5rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    footer p { margin: 0; }
+
+    @media (max-width: 600px) {
+      .hero { padding-block: 2.6rem 2.2rem; }
+      .hero-inner, main, footer { width: min(100% - 1.5rem, 1120px); }
+      th, td { padding: .7rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      :root { scroll-behavior: auto; }
+    }
+
+    :root {
+      --ink: #1b1b18;
+      --muted: #6b706b;
+      --paper: #fff;
+      --surface: #fff;
+      --line: #e7e8e4;
+      --green: #f05340;
+      --green-dark: #c83e31;
+      --mint: #fff0ed;
+      --code: #20211f;
+      --code-ink: #f3f4f1;
+      color-scheme: light;
+      scroll-padding-top: 5.5rem;
+    }
+
+    body { background: #fff; color: var(--ink); }
+    a { color: var(--green-dark); }
+    a:hover { color: #a52c22; }
+
+    .skip-link {
+      position: fixed;
+      z-index: 20;
+      top: .5rem;
+      left: .5rem;
+      padding: .6rem .8rem;
+      transform: translateY(-150%);
+      border-radius: 6px;
+      color: #fff;
+      background: #20211f;
+    }
+
+    .skip-link:focus { transform: translateY(0); }
+
+    .topbar {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      display: flex;
+      height: 64px;
+      align-items: center;
+      justify-content: space-between;
+      padding-inline: max(1.25rem, calc((100% - 1440px) / 2));
+      border-bottom: 1px solid var(--line);
+      background: rgb(255 255 255 / 96%);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .7rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 9px;
+      color: white;
+      background: #f05340;
+      font-weight: 850;
+    }
+
+    .brand-copy { display: grid; line-height: 1.15; }
+    .brand-copy strong { font-size: .95rem; }
+    .brand-copy small { margin-top: .2rem; color: var(--muted); font-size: .75rem; }
+    .topbar-links { display: flex; align-items: center; gap: 1.2rem; font-size: .88rem; }
+    .topbar-links a { color: var(--muted); text-decoration: none; }
+    .topbar-links a:hover { color: var(--green-dark); }
+
+    .docs-shell {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      max-width: 1440px;
+      min-height: calc(100vh - 64px);
+      margin-inline: auto;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 64px;
+      align-self: start;
+      height: calc(100vh - 64px);
+      overflow-y: auto;
+      padding: 1.65rem 1rem 2rem 1.35rem;
+      border-right: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .sidebar-label, .tree-group-label {
+      margin: 0 0 .45rem;
+      color: #92958f;
+      font-size: .69rem;
+      font-weight: 800;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .tree { display: grid; gap: .15rem; }
+    .tree-group { margin-top: 1.45rem; }
+
+    .tree a {
+      display: block;
+      padding: .42rem .7rem;
+      border-left: 2px solid transparent;
+      border-radius: 0 5px 5px 0;
+      color: #555953;
+      font-size: .88rem;
+      line-height: 1.45;
+      text-decoration: none;
+      transition: color .15s ease, background .15s ease;
+    }
+
+    .tree a:hover { color: var(--green-dark); background: #faf4f2; }
+
+    .tree a[aria-current="location"] {
+      border-left-color: var(--green);
+      color: var(--green-dark);
+      background: #fff2ef;
+      font-weight: 700;
+    }
+
+    .tree-children {
+      display: grid;
+      gap: .05rem;
+      margin: .15rem 0 0 .75rem;
+      padding-left: .6rem;
+      border-left: 1px solid var(--line);
+    }
+
+    .tree-children a { padding-block: .34rem; font-size: .83rem; }
+
+    .sidebar-note {
+      margin: 2rem .65rem 0;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .75rem;
+    }
+
+    .docs-content {
+      width: min(920px, calc(100% - 5rem));
+      margin-inline: auto;
+      padding: 3.2rem 0 5rem;
+    }
+
+    .docs-content section { padding-top: 0; scroll-margin-top: 6rem; }
+    .docs-content section + section { margin-top: 4.5rem; }
+    .docs-content h1 { max-width: none; margin: 0 0 .8rem; font-size: clamp(2.1rem, 4vw, 3rem); letter-spacing: -.045em; }
+    .docs-content h2 { margin: 0 0 .55rem; font-size: 1.7rem; }
+    .docs-content h3 { margin-top: 1.55rem; font-size: 1.12rem; }
+    .docs-content .eyebrow { margin-bottom: .65rem; color: var(--green-dark); }
+    .docs-content .section-lead { max-width: 760px; margin-bottom: 1.5rem; font-size: 1.03rem; }
+    .docs-content .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+    .docs-content .card, .docs-content .step, .docs-content .notice { border-radius: 9px; }
+    .docs-content .card { padding: 1.1rem; }
+    .docs-content .tag { border-radius: 4px; }
+    .docs-content .manual-grid { grid-template-columns: 1fr; }
+    .docs-content .manual-card { padding: 1.2rem; scroll-margin-top: 6rem; }
+    .docs-content .setup-list li { border-radius: 8px; }
+    .docs-content .table-wrap { border-radius: 8px; }
+    .docs-content th { background: #f7f7f5; }
+    .docs-content pre { border-radius: 8px; }
+
+    .doc-footer {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.5rem 0 2.5rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    .doc-footer p { margin: 0; }
+
+    @media (max-width: 900px) {
+      .docs-shell { grid-template-columns: minmax(0, 1fr); }
+
+      .sidebar {
+        z-index: 5;
+        top: 64px;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        padding: .45rem .8rem;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .sidebar-label, .tree-group-label, .sidebar-note { display: none; }
+      .tree { display: flex; min-width: 0; gap: .2rem; overflow-x: auto; }
+      .tree-group { display: contents; }
+      .tree a { flex: 0 0 auto; border-left: 0; border-bottom: 2px solid transparent; border-radius: 0; }
+      .tree a[aria-current="location"] { border-bottom-color: var(--green); background: transparent; }
+      .tree-children { display: contents; margin: 0; padding: 0; border: 0; }
+      .tree-children a { font-size: .82rem; }
+      .docs-content { width: min(760px, calc(100% - 2.5rem)); padding-top: 2.6rem; }
+      .doc-footer { width: min(760px, calc(100% - 2.5rem)); }
+    }
+
+    @media (max-width: 600px) {
+      .topbar { height: 58px; padding-inline: .85rem; }
+      .topbar-links { gap: .65rem; font-size: .8rem; }
+      .docs-shell { min-height: calc(100vh - 58px); }
+      .sidebar { top: 58px; }
+      .docs-content { width: calc(100% - 2rem); padding-top: 2rem; }
+      .docs-content section + section { margin-top: 3.5rem; }
+      .doc-footer { width: calc(100% - 2rem); }
+      th, td { padding: .65rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#overview">Lewati navigasi</a>
+  <header class="topbar">
+    <a class="brand" href="#overview" aria-label="Votagers CLI Mockers documentation">
+      <span class="brand-mark" aria-hidden="true">V</span>
+      <span class="brand-copy"><strong>Votagers</strong><small>CLI Mockers</small></span>
+    </a>
+    <nav class="topbar-links" aria-label="Top navigation">
+      <span>Documentation</span>
+      <a href="../README.md">Repository ↗</a>
+    </nav>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="sidebar" aria-label="Documentation navigation">
+      <p class="sidebar-label">Votagers CLI Mockers</p>
+      <nav class="tree">
+        <a href="#overview">Overview</a>
+        <div class="tree-group">
+          <p class="tree-group-label">Getting started</p>
+          <a href="#requirements">Requirements</a>
+          <a href="#installation">Installation</a>
+        </div>
+        <div class="tree-group">
+          <p class="tree-group-label">Usage guide</p>
+          <a href="#setup">Setup</a>
+          <div class="tree-children">
+            <a href="#go-grpc">Go gRPC</a>
+            <a href="#rust-grpc">Rust gRPC</a>
+            <a href="#laravel-rust">Laravel for Rust</a>
+            <a href="#laravel-go">Laravel for Go</a>
+            <a href="#spring-grpc">Spring Boot gRPC</a>
+            <a href="#spring-rest">Spring Boot REST</a>
+          </div>
+          <a href="#troubleshooting">Troubleshooting</a>
+          <a href="#references">References</a>
+        </div>
+      </nav>
+      <p class="sidebar-note">Panduan ringkas untuk menyiapkan CLI dan menjalankan template backend.</p>
+    </aside>
+
+    <main class="docs-content">
+    <section id="overview">
+      <p class="eyebrow">GETTING STARTED</p>
+      <h1>Overview</h1>
+      <p class="section-lead">Votagers CLI Mockers adalah alat scaffolding untuk membantu membuat project backend atau mock service dari terminal. Generator menulis source code dan konfigurasi awal ke direktori lokal; setelah itu project dapat dibangun dan dikembangkan secara terpisah.</p>
+      <div class="grid">
+        <article class="card">
+          <span class="tag">Rust CLI</span>
+          <h3>Satu menu, beberapa stack</h3>
+          <p>Menu saat ini menyediakan project Go gRPC, Rust gRPC, Laravel untuk Rust/Go, dan Spring Boot REST/gRPC.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Mock & scaffold</span>
+          <h3>Mulai dari kerangka yang bisa dijalankan</h3>
+          <p>Template gRPC menyertakan operasi Unary CRUD. Spring Boot REST menyediakan endpoint CRUD dan health check Actuator.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Interaktif</span>
+          <h3>Konfigurasi sesuai kebutuhan</h3>
+          <p>Ikuti prompt di terminal untuk menentukan nama project, nama service/resource, build tool, dan direktori target. Spring Boot juga menampilkan ringkasan konfigurasi dan meminta konfirmasi.</p>
+        </article>
+      </div>
+      <p class="muted">Tool ini masih berstatus experimental. Hasil generator adalah starting point/mock, bukan pengganti evaluasi kebutuhan production, keamanan, penyimpanan persisten, atau konfigurasi deployment.</p>
+    </section>
+
+    <section id="requirements">
+      <p class="eyebrow">BEFORE YOU BEGIN</p>
+      <h2>Requirements</h2>
+      <p class="section-lead">Persyaratan berbeda untuk setiap template. Pasang hanya toolchain yang dibutuhkan oleh generator yang akan digunakan.</p>
+
+      <ul class="setup-list">
+        <li><strong>Rust toolchain</strong><span class="muted">Diperlukan untuk build atau menjalankan CLI melalui Cargo.</span></li>
+        <li><strong>Protobuf compiler</strong><span class="muted"><code>protoc</code> diperlukan untuk template Go dan Rust gRPC.</span></li>
+        <li><strong>JDK 17+</strong><span class="muted">Diperlukan untuk template Spring Boot; Java dan Javac diperiksa oleh CLI.</span></li>
+        <li><strong>Maven atau Gradle</strong><span class="muted">Pilih salah satu saat membuat project Spring Boot; CLI memeriksa versi tool tersebut.</span></li>
+      </ul>
+
+      <h3>Persyaratan per template</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Template</th><th>Runtime / tool yang dibutuhkan</th><th>Catatan</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Go gRPC</td><td>Go, <code>protoc</code>, Make</td><td>Project menjalankan target Make untuk generate proto, tidy dependency, dan start server.</td></tr>
+            <tr><td>Rust gRPC</td><td>Rust/Cargo, <code>protoc</code></td><td>Project hasil generate memakai Cargo dan mengompilasi definisi proto.</td></tr>
+            <tr><td>Laravel for Rust</td><td>Laravel CLI, Rust (>= 1.99), Node.js, Git</td><td>CLI dapat mencoba memasang Laravel CLI jika belum tersedia.</td></tr>
+            <tr><td>Laravel for Go</td><td>Laravel CLI, Go (>= 1.27), Node.js, Git</td><td>CLI dapat mencoba memasang Laravel CLI jika belum tersedia.</td></tr>
+            <tr><td>Spring Boot REST</td><td>JDK 17+, Maven 3.6.3+ atau Gradle 8.14+ / 9</td><td>Gradle dan Maven harus terpasang dan tersedia di PATH.</td></tr>
+            <tr><td>Spring Boot gRPC</td><td>JDK 17+, Maven 3.9.6+ atau Gradle 8.14+ / 9</td><td>Maven minimum lebih tinggi karena kebutuhan plugin protobuf. Build pertama mengunduh dependency/plugin.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="notice" style="margin-top: 1rem">
+        <p><strong>Akses jaringan:</strong> project hasil generate mungkin mengunduh dependency saat pertama kali dibangun. Spring Boot gRPC mengunduh <code>protoc</code> melalui plugin build; compiler protobuf sistem tidak diperlukan untuk template tersebut.</p>
+      </div>
+    </section>
+
+    <section id="installation">
+      <p class="eyebrow">INSTALL THE CLI</p>
+      <h2>Installation</h2>
+      <p class="section-lead">Clone repository dan build binary CLI dengan Cargo. Perintah build pertama dapat mengunduh dependency Rust.</p>
+
+      <pre><code>git clone https://github.com/VOTAGERS/votagers-cli-mockers.git
+cd votagers-cli-mockers
+cargo build --release
+./target/release/votagers</code></pre>
+
+      <h3>Jalankan dari source</h3>
+      <p>Jika tidak ingin membuat binary release secara manual:</p>
+      <pre><code>cargo run</code></pre>
+
+      <h3>Pasang binary dengan Cargo</h3>
+      <pre><code>cargo install --path .</code></pre>
+
+      <h3>Pasang Protobuf compiler</h3>
+      <pre><code># Debian / Ubuntu
+sudo apt install -y protobuf-compiler
+
+# macOS
+brew install protobuf
+
+# Windows (contoh)
+winget install protobuf</code></pre>
+      <p class="muted">Pastikan <code>protoc</code> dapat dipanggil dari terminal. Untuk Go gRPC, perintah generate juga dapat memerlukan plugin Go gRPC sesuai instruksi Makefile project hasil generate.</p>
+    </section>
+
+    <section id="setup">
+      <p class="eyebrow">USAGE GUIDE</p>
+      <h2>Setup</h2>
+      <p class="section-lead">Jalankan CLI di terminal interaktif. Pilih generator dengan tombol panah lalu tekan Enter; isi prompt konfigurasi dan gunakan nilai default dengan menekan Enter.</p>
+
+      <div class="steps">
+        <article class="step">
+          <h3>Pilih template</h3>
+          <p>Pilih salah satu opsi di menu utama. Pastikan requirements untuk template tersebut sudah tersedia.</p>
+        </article>
+        <article class="step">
+          <h3>Konfigurasikan project</h3>
+          <p>Masukkan nama project, service/resource, package, build tool, dan direktori target sesuai prompt. Folder project dibuat di dalam target directory.</p>
+        </article>
+        <article class="step">
+          <h3>Generate dan jalankan</h3>
+          <p>Spring Boot menampilkan ringkasan konfigurasi dan meminta konfirmasi. Setelah project dibuat, ikuti perintah di bagian template yang dipilih.</p>
+        </article>
+      </div>
+
+      <div class="manual-grid" style="margin-top: 1.2rem">
+        <article class="card manual-card" id="go-grpc">
+          <span class="tag">Go gRPC · menu 1</span>
+          <h3>Project Go dengan Unary CRUD</h3>
+          <ul>
+            <li>Isi project name, service name, dan target directory.</li>
+            <li>Generator menyiapkan Go module, proto, server, Makefile, dan README project.</li>
+            <li>Jalankan dari folder project:</li>
+          </ul>
+          <pre><code>make proto
+make tidy
+make run</code></pre>
+        </article>
+
+        <article class="card manual-card" id="rust-grpc">
+          <span class="tag">Rust gRPC · menu 2</span>
+          <h3>Project Rust dengan Unary CRUD</h3>
+          <ul>
+            <li>Isi project name, service name, dan target directory.</li>
+            <li>Generator membuat project Cargo, definisi proto, build script, dan server mock.</li>
+            <li>Jalankan dari folder project:</li>
+          </ul>
+          <pre><code>cargo run</code></pre>
+        </article>
+
+        <article class="card manual-card" id="laravel-rust">
+          <span class="tag">Laravel for Rust · menu 3</span>
+          <h3>Laravel project menggunakan Rust</h3>
+          <ul>
+            <li>Isi project name dan target directory. Pastikan Laravel CLI, Rust, Node.js, dan Git siap.</li>
+            <li>Generator memanggil Laravel CLI dengan opsi <code>--rust</code>.</li>
+            <li>Perintah awal dari folder project:</li>
+          </ul>
+          <pre><code>laravel migrate --no-interaction
+laravel dev</code></pre>
+        </article>
+
+        <article class="card manual-card" id="laravel-go">
+          <span class="tag">Laravel for Go · menu 4</span>
+          <h3>Laravel project menggunakan Go</h3>
+          <ul>
+            <li>Isi project name dan target directory. Pastikan Laravel CLI, Go, Node.js, dan Git siap.</li>
+            <li>Generator memanggil Laravel CLI dengan opsi <code>--go</code>.</li>
+            <li>Perintah awal dari folder project:</li>
+          </ul>
+          <pre><code>laravel migrate --no-interaction
+laravel dev</code></pre>
+        </article>
+
+        <article class="card manual-card" id="spring-grpc">
+          <span class="tag">Spring Boot gRPC · menu 5</span>
+          <h3>Mock gRPC service</h3>
+          <ul>
+            <li>Prompt: nama project, Group ID/base package, nama service, Maven/Gradle, target directory, lalu konfirmasi.</li>
+            <li>Menghasilkan RPC Unary <code>Create</code>, <code>Get</code>, <code>Update</code>, <code>Delete</code>, dan <code>List</code>.</li>
+            <li>Server mendengarkan pada <code>localhost:9090</code>; file proto dan petunjuk pemanggilan disertakan dalam project.</li>
+            <li>Versi Maven minimal 3.9.6 untuk template ini; data mock disimpan dalam memori.</li>
+          </ul>
+          <pre><code># Maven
+cd &lt;target-directory&gt;/&lt;project-name&gt;
+mvn test
+mvn spring-boot:run
+
+# atau Gradle
+gradle test
+gradle bootRun</code></pre>
+        </article>
+
+        <article class="card manual-card" id="spring-rest">
+          <span class="tag">Spring Boot REST · menu 6</span>
+          <h3>Mock REST API</h3>
+          <ul>
+            <li>Prompt: nama project, Group ID/base package, nama resource, Maven/Gradle, target directory, lalu konfirmasi.</li>
+            <li>Contoh resource <code>User</code> membuat collection path <code>/api/users</code>; tersedia operasi POST, GET list/detail, PUT, dan DELETE.</li>
+            <li>Health check tersedia di <code>http://localhost:8080/actuator/health</code>.</li>
+            <li>Data disimpan dalam memori dan hilang saat aplikasi dimulai ulang.</li>
+          </ul>
+          <pre><code># Maven
+cd &lt;target-directory&gt;/&lt;project-name&gt;
+mvn test
+mvn spring-boot:run
+
+# atau Gradle
+gradle test
+gradle bootRun</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section id="troubleshooting">
+      <h2>Troubleshooting</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Command/tool tidak ditemukan</h3>
+          <p>Pasang SDK atau build tool yang dibutuhkan, tambahkan ke <code>PATH</code>, buka terminal baru, lalu jalankan ulang generator.</p>
+        </article>
+        <article class="card">
+          <h3>Versi tool tidak memenuhi syarat</h3>
+          <p>Spring Boot memeriksa versi Java, Javac, dan build tool sebelum membuat file. Gunakan versi minimum pada tabel setup; untuk gRPC Maven minimal 3.9.6.</p>
+        </article>
+        <article class="card">
+          <h3>Folder project sudah ada</h3>
+          <p>Pilih target directory atau project name yang berbeda. Template Spring Boot tidak menimpa project yang sudah ada.</p>
+        </article>
+        <article class="card">
+          <h3>Build gagal saat pertama kali</h3>
+          <p>Pastikan koneksi jaringan tersedia agar dependency/plugin dapat diunduh, lalu baca pesan error dari Maven, Gradle, Cargo, Go, atau Laravel CLI.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="references">
+      <p class="eyebrow">MORE INFORMATION</p>
+      <h2>Referensi</h2>
+      <p class="section-lead">Lihat <a href="../README.md">README repository</a> untuk ringkasan project dan <a href="springboot-planning.md">dokumen Spring Boot</a> untuk detail desain, implementasi, dan referensi framework.</p>
+    </section>
+    </main>
+  </div>
+
+  <footer class="doc-footer">
+    <p>Votagers CLI Mockers · Dokumentasi overview, setup, dan penggunaan manual.</p>
+  </footer>
+  <script>
+    const navigationLinks = [...document.querySelectorAll(".tree a[href^='#']")];
+    const navigationSections = navigationLinks
+      .map((link) => document.querySelector(link.getAttribute("href")))
+      .filter(Boolean);
+
+    function updateActiveSection() {
+      const currentSection = navigationSections
+        .filter((section) => section.getBoundingClientRect().top <= 220)
+        .sort((left, right) => left.getBoundingClientRect().top - right.getBoundingClientRect().top)
+        .at(-1) || navigationSections[0];
+
+      setActiveSection(currentSection.id);
+    }
+
+    function setActiveSection(sectionId) {
+      navigationLinks.forEach((link) => {
+        if (link.hash === `#${sectionId}`) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    navigationLinks.forEach((link) => {
+      link.addEventListener("click", () => setActiveSection(link.hash.slice(1)));
+    });
+    document.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("hashchange", () => {
+      const sectionId = window.location.hash.slice(1);
+      if (navigationLinks.some((link) => link.hash === `#${sectionId}`)) {
+        setActiveSection(sectionId);
+      } else {
+        updateActiveSection();
+      }
+    });
+    updateActiveSection();
+  </script>
+</body>
+</html>
