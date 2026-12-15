@@ -10,14 +10,17 @@ This is Votagers-cli experimentals is an interactive CLI tool built in Rust that
 - **Rust gRPC Mock Project**: Bootstrap a complete Rust gRPC service with full Unary CRUD (Create, Get, Update, Delete, List) capabilities using `tonic`.
 - **Laravel Rust Project**: Generate a Laravel for Rust application by wrapping the Laravel CLI `laravel new <name> --rust` (non-interactive), default project name `votagers-engineering-tools`.
 - **Laravel Go Project**: Generate a Laravel for Go application by wrapping the Laravel CLI `laravel new <name> --go` (non-interactive), default project name `votagers-engineering-tools`.
+- **Spring Boot gRPC Mock Project**: Generate a unary CRUD gRPC service with an in-memory store.
+- **Spring Boot REST Mock Project**: Generate REST CRUD endpoints with an in-memory store and Actuator health endpoint.
 
 ## 📋 Prerequisites
 
 - **Rust**: Ensure you have the Rust toolchain installed. [Install Rust](https://www.rust-lang.org/tools/install).
-- **Protobuf Compiler**: Required for generating gRPC projects.
+- **Protobuf Compiler**: Required by the Go and Rust gRPC templates.
   - Linux: `sudo apt install -y protobuf-compiler`
   - macOS: `brew install protobuf`
   - Windows: `winget install protobuf` (or `choco install protoc`)
+- **Spring Boot templates**: JDK 17+ and either Maven or Gradle. The CLI checks Java/Javac and the selected build tool before creating a project.
 
 ### Platforms
 
@@ -84,6 +87,19 @@ Use the **Up/Down arrow keys** to select a template and press **Enter** to execu
     - Prompts for Project Name (default `votagers-engineering-tools`) and Target Directory.
     - Generates a Laravel for Go application by wrapping `laravel new <name> --go` (non-interactive).
     - Needs Go >= 1.27, Node.js, Git; Laravel CLI auto-installs if missing.
+
+5. **Spring Boot gRPC Mock Project**
+    - Prompts for project name, group/package, service name, build tool, and target directory, then asks for confirmation.
+    - Generates Unary CRUD methods (`Create`, `Get`, `Update`, `Delete`, `List`) with an in-memory store.
+    - Checks JDK 17+ and the selected build tool before generating. Maven needs 3.9.6+ for the protobuf plugin; Gradle needs 8.14+ or 9.
+    - The build plugin downloads `protoc`; a system protobuf compiler is not required. The first build needs network access to resolve dependencies.
+
+6. **Spring Boot REST Mock Project**
+    - Prompts for project name, group/package, resource name, build tool, and target directory, then asks for confirmation.
+    - Generates CRUD endpoints under `/api/<resources>` with a thread-safe in-memory store and `/actuator/health`.
+    - Checks JDK 17+ and the selected build tool before generating. Maven 3.6.3+ or Gradle 8.14+ / 9 is required.
+
+Spring Boot templates use Spring Boot 4.1.2 and Java 17. See [docs/springboot-planning.md](docs/springboot-planning.md) for design and references.
 
 ## 🛠️ Development
 

@@ -23,11 +23,13 @@ fn main() {
         "2. Rust gRPC Mock Project",
         "3. Laravel Rust Project",
         "4. Laravel Go Project",
+        "5. Spring Boot gRPC Mock Project",
+        "6. Spring Boot REST Mock Project",
         "Exit",
     ];
 
     let selection = Select::with_theme(&ColorfulTheme::default())
-        .with_prompt("Select a tool template to run")
+        .with_prompt("Select a tool template to run (j: down, k: up, Enter: select)")
         .default(0)
         .items(&selections[..])
         .interact()
@@ -38,7 +40,9 @@ fn main() {
         1 => templates::rust_grpc_mock::run(),
         2 => templates::laravel_rust::run(),
         3 => templates::laravel_go::run(),
-        4 => println!("Exiting..."),
+        4 => templates::springboot_grpc_mock::run(),
+        5 => templates::springboot_rest_mock::run(),
+        6 => println!("Exiting..."),
         _ => unreachable!(),
     }
 }
